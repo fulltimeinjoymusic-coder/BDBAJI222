@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BDBAJI222 - Play free browser games for fun.">
+<title>BDBAJI222 | Free Online Games</title>
+<style>
+:root{--bg:#100d27;--panel:#211a49;--panel2:#302568;--text:#fff;--muted:#c9c2ed;--pink:#ff4fc8;--cyan:#42e8ff;--yellow:#ffe66d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:radial-gradient(circle at top,#38246c 0,#100d27 55%);color:var(--text)}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:#100d27cc;border-bottom:1px solid #ffffff20;position:sticky;top:0}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;color:var(--yellow)}nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px}
+main{max-width:1050px;margin:auto;padding:28px 18px}.hero{padding:35px 24px;border-radius:24px;background:linear-gradient(120deg,#7038c9,#d83aa8);text-align:center;box-shadow:0 15px 40px #0005}
+.hero h1{font-size:clamp(30px,7vw,52px);margin:0 0 12px}.hero p{margin:0;color:#fff;font-size:17px}
+h2{margin:30px 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));padding:20px;border-radius:18px;border:1px solid #ffffff20;min-height:130px}
+.card .emoji{font-size:34px}.card h3{margin:10px 0 6px}.card p{margin:0;color:var(--muted);font-size:14px}
+.game{margin-top:18px;background:var(--panel);padding:20px;border-radius:18px;border:1px solid #ffffff20}
+button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(90deg,var(--pink),#875bff);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px}
+#board{display:grid;grid-template-columns:repeat(3,76px);gap:7px;margin:12px 0}
+.cell{height:76px;background:#39306c;border-radius:12px;display:grid;place-items:center;font-size:32px;font-weight:bold;cursor:pointer}
+#memory{display:grid;grid-template-columns:repeat(4, minmax(48px,70px));gap:8px;margin-top:12px}
+.tile{height:65px;background:#39306c;border-radius:10px;display:grid;place-items:center;font-size:25px;cursor:pointer}
+.small{color:var(--muted);font-size:13px}footer{text-align:center;padding:28px 15px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">🎮 BDBAJI222</div><nav><a href="#home">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#games">গেম খেলুন</a></nav></header>
+<main id="home">
+<section class="hero"><h1>স্বাগতম BDBAJI222-এ!</h1><p>মজা করুন, নতুন গেম খেলুন — সম্পূর্ণ বিনামূল্যে।</p></section>
+<section id="categories"><h2>🕹️ আমাদের গেম ক্যাটাগরি</h2><div class="grid">
+<div class="card"><div class="emoji">👾</div><h3>Arcade Games</h3><p>দ্রুত ও মজার ছোট গেম।</p></div>
+<div class="card"><div class="emoji">🧩</div><h3>Puzzle Games</h3><p>বুদ্ধি ও মনোযোগের চ্যালেঞ্জ।</p></div>
+<div class="card"><div class="emoji">🗺️</div><h3>Adventure Games</h3><p>অন্বেষণ ও মজার অভিজ্ঞতা।</p></div>
+<div class="card"><div class="emoji">🎉</div><h3>Fun Games</h3><p>অবসরে হালকা বিনোদন।</p></div>
+</div></section>
+<section id="games"><h2>🎯 এখনই খেলুন</h2>
+<div class="game"><h3>⭕ Tic Tac Toe</h3><p class="small">তুমি X, কম্পিউটার O। ঘরে চাপ দিয়ে চাল দাও।</p><div id="board"></div><p id="tttmsg" class="small">তোমার চাল!</p><button onclick="resetTTT()">আবার খেলুন</button></div>
+<div class="game"><h3>🧠 Memory Match</h3><p class="small">একই দুটি চিহ্ন খুঁজে বের করো।</p><div id="memory"></div><p id="memmsg" class="small">মিল খুঁজে বের করো!</p><button onclick="startMemory()">নতুন করে শুরু</button></div>
+<div class="game"><h3>⚡ Quick Tap</h3><p class="small">১০ সেকেন্ডে যতবার পারো বোতামে চাপ দাও।</p><p>স্কোর: <b id="score">0</b> | সময়: <b id="time">10</b> সেকেন্ড</p><button id="tapbtn" onclick="tapGame()">ট্যাপ!</button><button onclick="startTap()">শুরু</button></div>
+</section>
+</main>
+<footer>© 2026 BDBAJI222 · শুধু বিনামূল্যের বিনোদনমূলক গেম। কোনো বাজি, জমা বা টাকা জেতার ব্যবস্থা নেই।</footer>
+<script>
+let cells=Array(9).fill(""),over=false;
+function drawTTT(){let b=document.getElementById('board');b.innerHTML='';cells.forEach((v,i)=>{let d=document.createElement('div');d.className='cell';d.textContent=v;d.onclick=()=>move(i);b.appendChild(d)})}
+function winner(a){for(let [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(a[x]&&a[x]===a[y]&&a[y]===a[z])return a[x];return a.every(Boolean)?'draw':null}
+function move(i){if(cells[i]||over)return;cells[i]='X';let w=winner(cells);if(w){finish(w);return}let choices=cells.map((v,j)=>v?null:j).filter(v=>v!==null);if(choices.length){cells[choices[Math.floor(Math.random()*choices.length)]]='O';w=winner(cells);if(w)finish(w)}drawTTT()}
+function finish(w){over=true;document.getElementById('tttmsg').textContent=w==='draw'?'ড্র হয়েছে!':(w==='X'?'তুমি জিতেছ!':'কম্পিউটার জিতেছে!')}
+function resetTTT(){cells=Array(9).fill('');over=false;document.getElementById('tttmsg').textContent='তোমার চাল!';drawTTT()}drawTTT();
+const symbols=['🍎','🚀','🐱','⭐','🍎','🚀','🐱','⭐'];let first=null,lock=false,matches=0;
+function startMemory(){let a=[...symbols].sort(()=>Math.random()-.5);first=null;lock=false;matches=0;document.getElementById('memmsg').textContent='মিল খুঁজে বের করো!';let root=document.getElementById('memory');root.innerHTML='';a.forEach((s)=>{let d=document.createElement('div');d.className='tile';d.textContent='❔';d.dataset.s=s;d.onclick=()=>{if(lock||d.textContent!=='❔')return;d.textContent=s;if(!first){first=d;return}if(first.dataset.s===s){matches++;first=null;if(matches===4)document.getElementById('memmsg').textContent='অভিনন্দন! সব মিল পেয়েছ!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';d.textContent='❔';lock=false},700)}};root.appendChild(d)})}startMemory();
+let score=0,time=10,active=false,timer=null;function startTap(){clearInterval(timer);score=0;time=10;active=true;document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;timer=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0){clearInterval(timer);active=false}},1000)}function tapGame(){if(!active)return;score++;document.getElementById('score').textContent=score}
+</script>
+</body></html>
